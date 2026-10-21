@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Calculadora Amazon FBA</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="calculator" aria-labelledby="title">
+    <header class="card-header">
+      <span class="brand-mark" aria-hidden="true">$</span>
+      <p class="eyebrow">PLANIFICA TU COMPRA</p>
+      <h1 id="title">Calculadora Amazon FBA</h1>
+      <p class="intro">Empieza con los datos de tu producto.</p>
+    </header>
+    <form id="purchase-form" novalidate>
+      <section aria-labelledby="purchase-title">
+      <h2 id="purchase-title" class="section-title">Compra del producto</h2>
+      <div class="purchase-grid">
+      <div class="field">
+        <label for="product-name">Nombre del producto</label>
+        <input id="product-name" name="productName" type="text" placeholder="Ej. Botella de acero inoxidable">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="unit-price">Precio unitario ($)</label>
+          <div class="input-wrap"><span aria-hidden="true">$</span><input id="unit-price" name="unitPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00" aria-describedby="unit-price-error"></div>
+          <p class="error" id="unit-price-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="quantity">Cantidad</label>
+          <input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="0" aria-describedby="quantity-error">
+          <p class="error" id="quantity-error" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="subtotal-panel product-subtotal">
+        <div class="subtotal-heading"><label for="subtotal">Subtotal de productos</label><span class="currency">USD</span></div>
+        <div class="subtotal-value"><span aria-hidden="true">$</span><input id="subtotal" name="subtotal" type="text" value="0.00" readonly aria-live="polite" aria-describedby="subtotal-note"></div>
+        <p id="subtotal-note">Precio unitario × cantidad</p>
+      </div>
+      <div class="field shipping-field">
+        <label for="shipping">Envío al Prep Center ($)</label>
+        <div class="input-wrap"><span aria-hidden="true">$</span><input id="shipping" name="shipping" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00" aria-describedby="shipping-note shipping-error"></div>
+        <p class="hint" id="shipping-note">Costo total del envío desde la tienda de origen.</p>
+        <p class="error" id="shipping-error" aria-live="polite"></p>
+      </div>
+      </div>
+      <div class="subtotal-panel purchase-total">
+        <div class="subtotal-heading"><label for="purchase-total">Subtotal de compra + envío</label><span class="currency">USD</span></div>
+        <div class="subtotal-value"><span aria-hidden="true">$</span><input id="purchase-total" type="text" value="0.00" readonly aria-live="polite"></div>
+        <p>Subtotal de productos + envío al Prep Center</p>
+      </div>
+      </section>
+      <section class="prep-section" aria-labelledby="prep-title">
+        <h2 id="prep-title" class="section-title">COSTOS DEL PREP CENTER</h2>
+        <div class="prep-grid">
+          <div class="field">
+            <label for="prep-cost">Costo de preparación por unidad ($)</label>
+            <div class="recommended-input">
+              <div class="input-wrap"><span aria-hidden="true">$</span><input id="prep-cost" name="prepCost" type="number" min="0" step="any" inputmode="decimal" value="1.50" aria-describedby="prep-note prep-cost-error"></div>
+              <button id="use-recommended" type="button">Usar $1.50</button>
+            </div>
+            <p class="hint" id="prep-note">Etiquetado y preparación de cada unidad. Se multiplica por la cantidad.</p>
+            <p class="error" id="prep-cost-error" aria-live="polite"></p>
+            <div class="prep-summary">
+              <div class="prep-indicator">
+                <label for="prep-quantity">Cantidad de productos</label>
+                <input id="prep-quantity" type="text" value="0" readonly aria-live="polite">
+              </div>
+              <div class="prep-indicator">
+                <label for="prep-subtotal">Subtotal de preparación</label>
+                <div class="prep-amount"><span aria-hidden="true">$</span><input id="prep-subtotal" type="text" value="0.00" readonly aria-live="polite" aria-describedby="prep-calculation"><span class="currency">USD</span></div>
+                <p id="prep-calculation">0 unidades × $1.50</p>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="box-cost">Costo de la caja ($)</label>
+            <div class="input-wrap"><span aria-hidden="true">$</span><input id="box-cost" name="boxCost" type="number" min="0" step="any" inputmode="decimal" value="0.00" aria-describedby="box-note box-cost-error"></div>
+            <p class="hint" id="box-note">Costo total de la caja utilizada por el Prep Center.</p>
+            <p class="error" id="box-cost-error" aria-live="polite"></p>
+          </div>
+          <div class="subtotal-panel accumulated-panel">
+            <div class="subtotal-heading"><label for="accumulated-total">Subtotal acumulado</label><span class="currency">USD</span></div>
+            <div class="subtotal-value"><span aria-hidden="true">$</span><input id="accumulated-total" type="text" value="0.00" readonly aria-live="polite" aria-describedby="accumulated-note"></div>
+            <p id="accumulated-note">Compra + envío + preparación por unidad × cantidad + caja</p>
+          </div>
+        </div>
+      </section>
+      <section class="prep-section" aria-labelledby="logistics-title">
+        <h2 id="logistics-title" class="section-title">COSTOS LOGÍSTICOS Y TARIFAS DE AMAZON</h2>
+        <div class="logistics-grid">
+<div class="field"><label for="amazon-shipping">Envío del Prep Center a Amazon ($)</label><div class="input-wrap"><span aria-hidden="true">$</span><input id="amazon-shipping" type="number" min="0" step="any" inputmode="decimal" value="0.00" aria-describedby="amazon-shipping-error"></div><p class="hint">Costo total del lote; se suma una sola vez.</p><p class="error" id="amazon-shipping-error" aria-live="polite"></p></div>
+<div class="field"><label for="reference-fee">Tarifa por referencia ($ por unidad)</label><div class="input-wrap"><span aria-hidden="true">$</span><input id="reference-fee" type="number" min="0" step="any" inputmode="decimal" value="0.00" aria-describedby="reference-fee-error"></div><p class="hint">Comisión por cada unidad vendida.</p><p class="error" id="reference-fee-error" aria-live="polite"></p></div>
+<div class="field"><label for="fba-fee">Tarifa de gestión logística FBA ($ por unidad)</label><div class="input-wrap"><span aria-hidden="true">$</span><input id="fba-fee" type="number" min="0" step="any" inputmode="decimal" value="0.00" aria-describedby="fba-fee-error"></div><p class="hint">Se multiplica por la cantidad de productos.</p><p class="error" id="fba-fee-error" aria-live="polite"></p></div>
+<div class="field"><label for="monthly-storage">Costo mensual de almacenamiento ($ por unidad)</label><div class="input-wrap"><span aria-hidden="true">$</span><input id="monthly-storage" type="number" min="0" step="any" inputmode="decimal" value="0.00" aria-describedby="monthly-storage-error"></div><p class="error" id="monthly-storage-error" aria-live="polite"></p></div>
+<div class="field"><label for="storage-unit">Costo de almacenamiento por unidad vendida ($)</label><div class="input-wrap"><span aria-hidden="true">$</span><input id="storage-unit" type="number" min="0" step="any" inputmode="decimal" value="0.00" aria-describedby="storage-mode storage-unit-error"></div><p class="hint" id="storage-mode" aria-live="polite">Calculado automáticamente: mensual × meses. Edita para usar un importe manual; vacía para volver al cálculo.</p><p class="error" id="storage-unit-error" aria-live="polite"></p><div class="storage-months"><label for="storage-months">Meses estimados de almacenamiento</label><input id="storage-months" type="number" min="0" step="any" inputmode="decimal" value="1" aria-describedby="storage-months-error"></div><p class="error" id="storage-months-error" aria-live="polite"></p></div>
+</div>
+              </section>
+      <p class="error" id="logistics-error" role="status"></p>
+      <p class="error" id="calculation-error" role="status"></p>
+      <section class="prep-section" aria-labelledby="profit-title">
+        <h2 id="profit-title" class="section-title">ANÁLISIS DE RENTABILIDAD</h2>
+        <div class="analysis-sale-field"><div class="field">
+            <label for="sale-price">Precio de venta en Amazon por unidad ($)</label>
+            <div class="input-wrap"><span aria-hidden="true">$</span><input id="sale-price" type="number" min="0" step="any" inputmode="decimal" placeholder="Introduce el precio de venta" aria-describedby="sale-price-error"></div>
+            <p class="error" id="sale-price-error" aria-live="polite"></p>
+          </div></div>
+        <p id="profit-status" class="profit-status" role="status">Estimación incompleta</p>
+        <div class="profit-highlights">
+          <div class="profit-card"><h3>COSTOS</h3><div class="profit-indicator"><p id="lot-cost-label">Subtotal acumulado</p><output id="amazon-total" aria-labelledby="lot-cost-label">Pendiente</output></div><div class="profit-indicator"><p id="unit-cost-label">Costo total por unidad</p><output id="highlight-unit-cost" aria-labelledby="unit-cost-label">Pendiente</output></div></div>
+          <div class="profit-card"><h3>INGRESOS E INVERSIÓN</h3><div class="profit-indicator"><p id="revenue-label">Ingresos totales estimados</p><output id="estimated-revenue" aria-labelledby="revenue-label">Pendiente</output></div><div class="profit-indicator"><p id="investment-label">Inversión total estimada</p><output id="highlight-investment" aria-labelledby="investment-label">Pendiente</output></div></div>
+          <div class="profit-card"><h3>GANANCIAS</h3><div class="profit-indicator" id="unit-profit-card"><p id="unit-profit-label">Ganancia estimada por unidad</p><output id="highlight-unit-profit" aria-labelledby="unit-profit-label">Pendiente</output></div><div class="profit-indicator" id="total-profit-card"><p id="total-profit-label">Ganancia estimada total líquida</p><output id="highlight-total-profit" aria-labelledby="total-profit-label">Pendiente</output></div></div>
+        </div>
+        <div class="profit-table-wrap" tabindex="0" role="region" aria-label="Detalle de rentabilidad" aria-describedby="profit-status">
+          <table class="profit-table">
+            <caption>Detalle del producto y del lote · Importes en USD</caption>
+            <thead><tr><th scope="col">Concepto por producto</th><th scope="col">Valor</th><th scope="col">Concepto del lote</th><th scope="col">Valor</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nombre del producto</th><td id="analysis-name">Sin nombre</td><th scope="row">Cantidad de unidades</th><td id="analysis-quantity">Pendiente</td></tr>
+              <tr><th scope="row">Precio de venta por unidad</th><td id="analysis-sale">Pendiente</td><th scope="row">Ingresos totales estimados</th><td id="analysis-revenue">Pendiente</td></tr>
+              <tr><th scope="row">Costo de compra por unidad</th><td id="analysis-purchase">Pendiente</td><th scope="row">Costo total del lote</th><td id="analysis-lot-cost">Pendiente</td></tr>
+              <tr><th scope="row">Costo de adquisición y logística por unidad</th><td id="analysis-acquisition">Pendiente</td><th scope="row">Ganancia neta total</th><td id="analysis-total-profit">Pendiente</td></tr>
+              <tr><th scope="row">Tarifa por referencia por unidad</th><td id="analysis-commission">Pendiente</td><th scope="row">Costo total por unidad</th><td id="analysis-unit-cost">Pendiente</td></tr>
+              <tr><th scope="row">Tarifa FBA por unidad</th><td id="analysis-fba">Pendiente</td><th scope="row">Ganancia neta por unidad</th><td id="analysis-unit-profit">Pendiente</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </form>
+    <footer>Todos los importes están expresados en dólares estadounidenses (USD).</footer>
+  </main>
+</body>
+</html>
