@@ -1,0 +1,60 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
+  <title>Contacto | MAJAO</title>
+  <link rel="icon" href="../assets/images/m.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/contact.css">
+  <script defer src="../assets/js/main.js"></script>
+  <script defer src="../assets/js/contact.js"></script>
+</head>
+<body class="inner-page">
+  <header>
+    <nav class="wrap" aria-label="Principal">
+      <a class="brand" href="../index.html">MAJAO<small>E-COMMERCE</small></a>
+      <a class="back" href="../index.html"><span aria-hidden="true">←</span> Volver al inicio</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Contacto</h1>
+    <p>Ponte en contacto con nosotros.</p>
+    <form class="wrap" aria-label="Contacto" novalidate autocomplete="off">
+      <div>
+        <label for="full-name">Nombre completo</label>
+        <input type="text" id="full-name" required aria-describedby="full-name-error">
+        <p id="full-name-error" class="error" aria-live="polite"></p>
+      </div>
+      <div>
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" required aria-describedby="email-error">
+        <p id="email-error" class="error" aria-live="polite"></p>
+      </div>
+      <div>
+        <label for="subject">Asunto</label>
+        <input type="text" id="subject" required aria-describedby="subject-error">
+        <p id="subject-error" class="error" aria-live="polite"></p>
+      </div>
+      <div>
+        <label for="message">Mensaje</label>
+        <textarea rows="4" id="message" required aria-describedby="message-error"></textarea>
+        <p id="message-error" class="error" aria-live="polite"></p>
+      </div>
+      <button type="submit">Enviar mensaje</button>
+      <div id="notice" role="status"></div>
+      <template id="contact-success">
+        <p class="success">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>
+          Formulario completado correctamente. ¡Gracias por tu interés en MAJAO!
+        </p>
+      </template>
+    </form>
+  </main>
+  <footer class="wrap site-footer">
+    <strong>MAJAO</strong> <span>Mercado: EE. UU.</span>
+    <small>© <span id="year"></span> MAJAO. Todos los derechos reservados.</small>
+  </footer>
+</body>
+</html>

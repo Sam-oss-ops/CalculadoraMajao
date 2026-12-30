@@ -1,0 +1,80 @@
+﻿body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-image: radial-gradient(ellipse at 23% 40%, var(--blue), transparent 55%);
+}
+nav.wrap { display: flex; padding: 0; }
+nav a.back { padding: 10px 0; }
+.back span, button span { color: var(--gold); font-size: 1.25rem; line-height: 1; }
+.back span { margin-right: 6px; }
+main.wrap {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr min(46%, 470px);
+  align-items: center;
+  gap: 6%;
+  max-width: 1100px;
+  padding-block: 56px;
+}
+.shield { display: block; width: 140px; height: auto; margin: 0 0 32px -16px; }
+h1 { font-size: clamp(2.5rem, 4.8vw, 4.25rem); margin: 20px 0 0; }
+em { display: block; }
+form {
+  background: white;
+  color: var(--blue);
+  border-radius: 16px;
+  padding: clamp(26px, 3.6vw, 48px);
+}
+h2 { font-size: 2.6rem; margin-bottom: 8px; }
+label { display: block; font-weight: 600; font-size: .94rem; margin: 22px 0 7px; }
+input {
+  width: 100%;
+  border: 1px solid #8795a5;
+  border-radius: 6px;
+  height: 48px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--navy);
+}
+.password { position: relative; }
+#password { padding-right: 52px; }
+.password button {
+  position: absolute;
+  inset: 2px 2px 2px auto;
+  padding: 0 12px;
+  border: none;
+}
+.password button:hover { background: var(--light); }
+.password svg { stroke: var(--blue); width: 21px; height: 21px; }
+[type=password] + button .slash { display: none; }
+button[type=submit] {
+  width: 100%;
+  justify-content: center;
+  margin-top: 28px;
+  background: var(--navy);
+  border-color: var(--navy);
+}
+button[type=submit]:hover { background: var(--blue); }
+form small { display: block; text-align: center; margin-top: 20px; }
+.error { color: #982b2b; font-size: .9rem; }
+[aria-invalid=true] { border-color: #982b2b; }
+[role=status]:not(:empty) {
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--light);
+  border-left: 3px solid var(--gold);
+}
+footer.wrap { padding-block: 24px; border-top: 1px solid #ffffff24; }
+footer small { margin: auto; text-align: center; }
+@media (max-width: 740px) {
+  nav.wrap { min-height: 76px; font-size: .88rem; }
+  main.wrap { display: flex; flex-direction: column; max-width: 460px; padding-block: 26px; gap: 32px; }
+  form { order: -1; width: 100%; padding: 28px 6%; }
+  h2 { font-size: 2.1rem; }
+  .shield { display: none; }
+  section { text-align: center; }
+  h1 { font-size: 2rem; margin: 12px 0 0; }
+  form > p { font-size: .94rem; }
+}
